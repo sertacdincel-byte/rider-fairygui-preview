@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 — 2026-12-28
+
+- Clearer description, with links to the documentation.
+
 ## 1.2.1 — 2026-11-06
 
 - The diff viewer follows the working copy: when one side of a component diff is the file itself (Local Changes, Compare with Branch), editing it or changing it on disk re-renders that side and updates the added / removed / changed marks.

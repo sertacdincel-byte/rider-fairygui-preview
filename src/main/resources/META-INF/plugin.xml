@@ -1,24 +1,26 @@
-<idea-plugin>
+<idea-plugin url="https://github.com/sertacdincel-byte/rider-fairygui-preview">
   <id>com.bytelab.fguipreview</id>
   <name>FairyGUI Preview</name>
-  <version>1.2.1</version>
+  <version>1.2.2</version>
   <vendor>Bytelab</vendor>
   <description><![CDATA[
-    <p>Live visual preview of FairyGUI component XML files, next to the XML editor.</p>
+    <p>Live visual preview and visual diff of FairyGUI component XML files, next to the XML editor.</p>
     <ul>
-      <li>Editor / Split / Preview toggle, like the Markdown preview. The preview follows unsaved edits as you type.</li>
-      <li>Renders nested components, images (9-slice, tile, tint, flip), text, graphs, loaders, lists, groups,
-        Label / Button / ProgressBar overrides, gears and relations.</li>
-      <li>Switch the component's controller pages and preview on the project's device resolutions.</li>
-      <li>Click an element to jump to it in the XML; moving the caret highlights the element in the preview;
-        double-click a nested component to open its file.</li>
-      <li>Diffs of a component (Git log, local changes, compare with branch) offer a "FairyGUI preview" viewer:
-        both revisions side by side with added, removed and changed elements marked.</li>
+      <li><b>Live preview:</b> Editor / Split / Preview, like the Markdown preview. It follows unsaved edits as you type.</li>
+      <li><b>Visual diff:</b> both revisions side by side, with added, removed and changed elements outlined.</li>
+      <li><b>Broad rendering:</b> nested components, images, text, graphs, loaders, lists, groups, Label / Button / ProgressBar / Slider overrides, gears and relations.</li>
+      <li><b>Controllers and screens:</b> switch controller pages and preview on the project's device resolutions.</li>
+      <li><b>Navigation:</b> click an element to jump to its XML, move the caret to highlight it, double-click a nested component to open its file.</li>
     </ul>
-    <p>Works on any FairyGUI editor project (a folder with a <code>.fairy</code> file and an <code>assets</code> folder).
-      Everything runs locally in the IDE's embedded browser.</p>
+    <p><b>Getting started:</b> Open a component <code>.xml</code> of a FairyGUI project and click <b>Split</b> in the editor's top-right corner. In a diff, pick <b>FairyGUI preview</b> in the viewer list.</p>
+    <p><b>Requirements:</b> A FairyGUI editor project (a folder with a <code>.fairy</code> file and an <code>assets</code> folder). Everything runs locally in the IDE's embedded browser.</p>
+    <p><a href="https://github.com/sertacdincel-byte/rider-fairygui-preview#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fairygui-preview/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fairygui-preview/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>1.2.2</b></p>
+    <ul>
+      <li>Clearer description, with links to the documentation.</li>
+    </ul>
     <p><b>1.2.1</b></p>
     <ul>
       <li>The "FairyGUI preview" diff viewer follows the working copy: editing the file or changing it on disk re-renders that side and updates the added / removed / changed marks.</li>

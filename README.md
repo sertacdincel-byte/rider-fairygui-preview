@@ -1,156 +1,132 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/main/resources/META-INF/pluginIcon_dark.svg">
+  <img src="src/main/resources/META-INF/pluginIcon.svg" width="96" height="96" alt="FairyGUI Preview icon">
+</picture>
+
 # FairyGUI Preview
 
-**English** · [Türkçe](README.tr.md)
+**A live picture of your FairyGUI screens, right next to the XML.**
 
-A Rider plugin that shows a live visual preview of FairyGUI component XML files next to the XML editor.
+[![Latest release](https://img.shields.io/github/v/release/sertacdincel-byte/rider-fairygui-preview?label=release&color=3574F0)](https://github.com/sertacdincel-byte/rider-fairygui-preview/releases/latest) ![Rider 2026.2+](https://img.shields.io/badge/Rider-2026.2%2B-6C707E)
 
-Every screen made in the FairyGUI editor is saved as a component `.xml` under `<project>/assets/<Package>/`. Opening one in Rider shows the XML as usual; the **Preview** and **Split** buttons in the editor's top-right corner (the same ones as the Markdown preview) show what it looks like.
+<b>English</b> · <a href="README.tr.md">Türkçe</a>
 
-| Feature | Details |
+[Install](#install) · [Usage](#usage) · [Troubleshooting](#troubleshooting) · [Changelog](CHANGELOG.md)
+
+</div>
+
+<div align="center">
+  <img src="docs/images/diff.png" width="860" alt="Visual diff of a sample screen: changed, added and removed elements are outlined">
+  <br>
+  <sub>Visual diff of a sample screen: changed, added and removed elements are outlined</sub>
+</div>
+
+## What it does
+
+The FairyGUI editor saves every screen as a component `.xml` file. In Rider that is only text. This plugin draws the screen next to it while you type, and shows visually what changed between two revisions.
+
+Everything runs locally in the IDE's embedded browser and reads only the files of the FairyGUI project.
+
+## Features
+
+| Feature | What you get |
 |---|---|
-| Live | The preview follows unsaved edits as you type. Saving another component, image or `package.xml` in the project refreshes it. The diff viewer follows the working-copy side too. |
-| Rendering | Nested components (any depth, across packages), images (9-slice, tile, tint, flip, fill), text and rich text (UBB, stroke, shadow, shrink / ellipsis), graphs, loaders (images or components, all fill modes), lists (column, row, flow, pagination), groups, movie clip and Spine placeholders |
-| Component logic | Label / Button / ProgressBar / Slider instance overrides (title, icon, color, font size, checked, value), `<property>` overrides, controller pages set on instances, controller `change_page` actions, specific home pages, gears (display, display2, XY, size, look, color, icon, text, font size), masks |
-| Layout | Relations replay FairyGUI's own event order (the `RelationItem` logic): parent and sibling targets, percent and ext types, pivot shifts on resize, edges kept when an element resizes itself, group moves, and relations directly under `<component>`. Auto-sized text is measured with the project font. |
-| Controllers | Pick any page of the component's controllers from the toolbar; gears follow |
-| Screens | Full-screen components can be previewed at every device resolution in the project's Adaptation settings; relations re-run for the new size |
-| Navigation | Click an element to put the caret on its tag in the XML. Moving the caret highlights the element in the preview. Double-click a nested component to open its file. The status bar shows the hovered element's path, type, position, size and source file. |
-| Diff | In any diff of a component (Git log → Show Diff, Commit / Local Changes, Compare with Branch…), pick **FairyGUI preview** in the diff window's viewer selector. Both revisions render side by side; added (green), removed (red) and changed (orange) elements are outlined and listed above the panes; zoom, scroll and hover stay in sync. When one side is the working copy (Local Changes, Compare with Branch), that side re-renders as the file is edited or changes on disk; saving a nested component or image refreshes both sides. |
-| Options | Zoom (fit, 25–200%), show `visible="false"` elements, outline every element, mark loaders without a URL, paint graphs that have no fill color |
+| **Live preview** | Follows unsaved edits as you type, and refreshes when another component or image is saved |
+| **Visual diff** | Both revisions side by side; added (green), removed (red) and changed (orange) elements are outlined and listed |
+| **Broad rendering** | Nested components, images (9-slice, tile, tint, flip, fill), text and rich text, graphs, loaders, lists, groups, masks; placeholders for movie clips and Spine |
+| **Component logic** | Label, Button, ProgressBar and Slider overrides, `<property>` overrides, controllers, gears and relations |
+| **Controllers and screens** | Switch controller pages, and preview full-screen components at the project's device resolutions |
+| **Two-way navigation** | Click an element to jump to its XML tag; move the caret to highlight the element |
 
-Everything runs locally in the IDE's embedded browser and reads only the FairyGUI project's own files.
+## Requirements
 
----
+| What | Version or detail |
+|---|---|
+| **Rider** | 2026.2 (build 262) or later |
+| **FairyGUI** | Editor project format 5.x |
+| **OS** | Developed on Windows 11. It has no OS-specific code; macOS and Linux are untested. |
 
 ## Install
 
-### From the plugin repository (recommended)
+### Recommended: from the plugin repository
 
-Updates arrive automatically through the IDE.
+Set it up once, and updates arrive through Rider by themselves.
 
-1. Rider → **Settings → Plugins → ⚙ → Manage Plugin Repositories… → +**, add:
+1. In Rider, open **Settings → Plugins**, click the **⚙** icon at the top and choose **Manage Plugin Repositories…**
+2. Press **+**, paste this address and press **OK**:
+
    ```
    https://github.com/sertacdincel-byte/rider-fairygui-preview/releases/latest/download/updatePlugins.xml
    ```
-2. Search for *FairyGUI Preview* in the **Marketplace** tab → **Install** → restart Rider.
-3. Check: open a component `.xml` in a FairyGUI project → click **Split** in the editor's top-right corner. The rendered component should appear next to the XML.
 
-The URL always points to the newest GitHub release, whose `updatePlugins.xml` names that release's zip. New versions show up as normal plugin updates.
+3. In the **Marketplace** tab, search for **FairyGUI Preview** and press **Install**.
+4. Restart Rider.
 
-### From disk
+**Does it work?** Open a component `.xml` in a FairyGUI project and click **Split** in the editor's top-right corner. The drawn component should appear next to the XML.
 
-Download `FguiPreview-<version>.zip` from [Releases](https://github.com/sertacdincel-byte/rider-fairygui-preview/releases) (do not unzip) → **Settings → Plugins → ⚙ → Install Plugin from Disk…** → pick the zip → restart. Updates do not arrive automatically this way.
+<details>
+<summary><b>Install from a zip file</b></summary>
 
-### Use
+<br>
 
-Open any component `.xml` inside a FairyGUI project, then click **Preview** or **Split** in the editor's top-right corner. The choice is remembered per file. The browser behind the preview is created only when the preview is shown, so files you keep in the XML view cost nothing extra. Each preview browser is a separate Chromium process; once a preview has been hidden for a minute (another tab, or the Editor layout) its browser is released, and showing it again rebuilds the page with the same zoom, screen, controller pages and options (the scroll position starts over).
+1. Download `FguiPreview-<version>.zip` from the [latest release](https://github.com/sertacdincel-byte/rider-fairygui-preview/releases/latest). Do not unzip it.
+2. Choose **Settings → Plugins → ⚙ → Install Plugin from Disk…** and pick the zip.
+3. Restart Rider.
 
-### Uninstall
+Updates do not arrive by themselves this way.
 
-**Settings → Plugins → Installed → FairyGUI Preview → Uninstall**, then restart.
+</details>
 
-### Which files get a preview
+<details>
+<summary><b>Uninstall</b></summary>
 
-An `.xml` file gets the preview when all of these hold:
+<br>
 
-- it is inside an `assets` folder whose parent folder contains a `*.fairy` project file,
-- it is not `package.xml`,
-- its root element is `<component>`.
+**Settings → Plugins → Installed → FairyGUI Preview → Uninstall**, then restart Rider.
 
-### Compatibility
+</details>
 
-| | |
-|---|---|
-| IDE | Rider 2026.2 (build 262) and later. Built and used on Rider 2026.2.3.1. |
-| FairyGUI | Editor project format 5.x (`projectDescription version="5.0"`). |
-| OS | Developed on Windows 11. No OS-specific code; macOS and Linux are untested. |
+## Usage
 
----
+<div align="center"><img src="docs/images/preview.png" width="640" alt="Preview of a sample screen"></div>
 
-## What the preview does not show
+- **Preview a screen:** open a component `.xml` and choose **Preview** or **Split** in the top-right corner. The choice is remembered per file.
+- **Go to an element:** click it. Double-click a nested component to open its file.
+- **Compare revisions:** open any diff of a component and pick **FairyGUI preview** in the viewer selector of the diff window. A working-copy side follows your edits.
+- **Look closer:** the toolbar has zoom, hidden elements, outlines, empty loaders and plain graphs.
 
-Read these before trusting the preview for layout decisions.
+A file gets the preview when it lies in an `assets` folder whose parent has a `*.fairy` file, its root element is `<component>`, and it is not `package.xml`.
 
-- **Safe area and notches are not modeled.** The *Screen* dropdown only applies the design-resolution scaling (`ScaleWithScreenSize`, match width or height) and re-runs relations. Anything driven by the project's safe-area code at runtime is not reflected.
-- **Transitions are not played** and advanced group layouts (`layout="row"` etc. on a group) are not re-run; elements stay where the XML puts them. Group bounds are not recomputed from their members.
-- **Text metrics are the browser's.** Auto-sized text is measured with the project's default font in the browser, which can differ by a few pixels from TextMeshPro; things related to a label can shift by that much.
-- **In a diff, only the compared file comes from the revision.** Nested components, images and `package.xml` are read from the working copy, so a change inside a nested component shows up on both sides. When a pull request adds a whole screen, its new nested components and images are usually not in your working copy yet and appear as missing (pink boxes) until you check out the branch.
-- **Saved controller pages are shown as saved.** The preview starts on the page each controller has selected in the file, so an overlay page selected by the designer (for example a "payment successful" state) appears on top. Switch pages in the toolbar.
-- **Graphs without a fill color are drawn as dashed outlines by default.** They are usually hit areas or holders for VFX added at runtime. FairyGUI itself paints them white; the **Plain graphs** button does the same.
-- **Colors are approximate.** The game renders in linear color space; the preview, like the FairyGUI editor, shows gamma colors. Text uses the project's default font; TextMeshPro outline and face dilation are approximated with CSS.
-- Elements that exist only at runtime (list items added by code, dynamic loader URLs, text set by code) appear as they are in the XML: lists show their `<item>` entries, empty loaders a dashed box.
+## Good to know
 
----
+Read these before you trust the preview for layout decisions.
+
+- **Safe area and notches are not modeled.** *Screen* only applies the design-resolution scaling and re-runs relations.
+- **Transitions are not played**, and advanced group layouts and group bounds are not recalculated.
+- **Text can be a few pixels off,** because the browser measures it, not TextMeshPro.
+- **In a diff only the compared file comes from the revision.** Nested components and images are read from the working copy. New ones in a pull request appear as pink boxes until you check out the branch.
+- **Controllers start on the page saved in the file,** so an overlay page can be on top. Switch pages in the toolbar.
+- **Graphs without a fill color are dashed outlines.** FairyGUI paints them white; **Plain graphs** does the same.
+- **Colors are approximate:** the preview shows gamma colors like the FairyGUI editor, while a game may render in linear space.
+- **Runtime content is missing:** lists show their `<item>` entries and empty loaders a dashed box.
+- Each preview is a separate Chromium process. It is released after the preview has been hidden for a minute and comes back with the same settings.
 
 ## Troubleshooting
 
-| Symptom | Cause / fix |
+| Symptom | What to do |
 |---|---|
-| No Preview / Split buttons on an XML file | The file does not meet the rules in *Which files get a preview*. Check that the FairyGUI project folder has its `.fairy` file. |
-| "…needs the embedded browser (JCEF)…" | The IDE runs on a runtime without JCEF. Switch back to the bundled one: **Help → Find Action → Choose Boot Java Runtime for the IDE**. |
-| Red bar "XML error in …" | The XML does not parse (often mid-edit). The preview keeps the last valid version until it parses again. |
-| Red bar "Missing resources (…)" | An image or component referenced by the XML is not in the project's `package.xml` or not on disk. Missing items are drawn as pink dashed boxes. |
-| The preview did not pick up a change to another file | Save that file, or press **Reload** in the preview toolbar. |
-| No **FairyGUI preview** in the diff window | The viewer is offered only when the compared file is a component inside a FairyGUI project. Pick it once in the diff toolbar's viewer selector; the diff window remembers the choice. If a component diff still does not offer it, turn on debug logging (below) and check `idea.log` for "FairyGUI preview not offered". |
+| No Preview / Split buttons on an XML file | The file does not meet the rules under *Usage*. Check that the FairyGUI project folder has its `.fairy` file. |
+| "…needs the embedded browser (JCEF)…" | The IDE runs on a Java runtime without JCEF. Switch back to the bundled one: **Help → Find Action → Choose Boot Java Runtime for the IDE**. |
+| Red bar "XML error in …" | The XML does not parse, often in the middle of an edit. The last valid version stays visible until it does. |
+| Red bar "Missing resources (…)" | Something the XML uses is not in `package.xml` or not on disk. It is drawn as a pink dashed box. |
+| A change to another file does not show up | Save that file, or press **Reload** in the preview toolbar. |
+| No **FairyGUI preview** in the diff window | It is only offered for components inside a FairyGUI project. If it is still missing, add `#com.bytelab.fguipreview` under **Help → Diagnostic Tools → Debug Log Settings…** and search `idea.log` for "FairyGUI preview not offered". |
+| *FairyGUI Preview* is not in the Marketplace tab | Check the address under **Manage Plugin Repositories…**, and that your computer can reach github.com. |
 
-**Logs**: **Help → Show Log in Explorer** → `idea.log`, search for `com.bytelab.fguipreview`. For more detail, add `#com.bytelab.fguipreview` in **Help → Diagnostic Tools → Debug Log Settings…**. **Page errors**: right-click the preview → **Open DevTools**.
-
----
+Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `com.bytelab.fguipreview` and [open an issue](https://github.com/sertacdincel-byte/rider-fairygui-preview/issues).
 
 ## Development
 
-### Build
-
-Requirements: a local Rider (its bundled JBR provides `javac`) and Node.js 18+. No Gradle.
-
-```powershell
-./build.ps1                                   # page bundle + Java + zip
-./build.ps1 -SkipWeb                          # reuse the committed preview.html
-./build.ps1 -RiderHome "D:\Apps\Rider"        # non-default Rider location
-./build.ps1 -RepositoryUrl https://host/path  # also write updatePlugins.xml
-```
-
-Output: `build/distributions/FguiPreview-<version>.zip`, plus `updatePlugins.xml` with `-RepositoryUrl`. The Java code compiles against the Rider installation's `lib/*` and `plugins/jcef-plugin/lib/modules/*` jars.
-
-### Release
-
-1. Bump `<version>` in `src/main/resources/META-INF/plugin.xml` and add a `<change-notes>` entry.
-2. Add a `## <version> — <date>` section to `CHANGELOG.md`.
-3. If the page changed, run `./build.ps1` so `preview.html` is regenerated.
-4. Install the zip from disk once and check a few real screens.
-5. Commit, then run `./release.ps1` (add `-Draft` to review the GitHub release first). It stops on a dirty tree, an existing tag or a missing CHANGELOG section, pushes `HEAD`, and creates release `v<version>` with the zip and an `updatePlugins.xml` pointing at it.
-
-### Layout
-
-| Path | Contents |
-|---|---|
-| `src/main/java/com/bytelab/fguipreview/FguiEditorProvider.java` | Split editor (text editor + preview) for component XML files |
-| `src/main/java/com/bytelab/fguipreview/FguiPreviewEditor.java` | Preview half of the split editor: live source, caret ↔ element sync |
-| `src/main/java/com/bytelab/fguipreview/FguiDiffTool.java` | "FairyGUI preview" viewer in the diff window |
-| `src/main/java/com/bytelab/fguipreview/FguiPage.java` | JCEF page shared by both: lazy browser, page bridge, file reads, change tracking |
-| `src/main/java/com/bytelab/fguipreview/FguiProject.java` | Finds the FairyGUI project and decides which files are components |
-| `src/main/resources/fguipreview/preview.html` | Generated single-file page. Do not edit; run the web build |
-| `web/src/` | Page source: `preview.js` (renderer) and the `preview.html` template, bundled by `web/build.mjs` |
-| `web/test/serve.mjs` | Serves the page against a FairyGUI project without the IDE |
-
-### Page API
-
-The plugin loads `preview.html` and talks to it through a `JBCefJSQuery` exposed to the page as `FguiHost.request(json)`:
-
-| Request | Response |
-|---|---|
-| `{op:"index"}` | `{packages:[{folder, xml}], common, adaptation}` — every `package.xml` plus `settings/Common.json` and `settings/Adaptation.json` |
-| `{op:"read", path, enc:"text"}` | File text, from the open editor's document if it has unsaved changes |
-| `{op:"read", path, enc:"base64", offset, length}` | `"<total size>:<base64 slice>"`; the page reads binary files in 512 KB slices |
-| `{op:"nav", id}` | Moves the caret to the element's tag |
-| `{op:"open", file}` | Opens another component in the editor |
-
-Paths are relative to the project's `assets` folder. The plugin calls `FguiPreview.init / initDiff / setSource / invalidate / highlight` on the page; in a diff, `setSource(text, side)` replaces side 0 (left) or 1 (right).
-
-### Testing the page without the IDE
-
-```powershell
-node web/test/serve.mjs <path to the FairyGUI project folder>
-```
-
-Open `http://127.0.0.1:47912/?file=<Package>/<path>.xml` (`&dark=0` for the light theme, `&rev=<git revision>` for the diff view against that revision). The script serves the same host API from disk and logs `nav` / `open` requests.
+Building, releasing and how the code works: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). What changed in each version: [CHANGELOG.md](CHANGELOG.md).
