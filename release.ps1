@@ -1,9 +1,10 @@
 # Publishes the version in plugin.xml as a GitHub release with the plugin zip and updatePlugins.xml.
 # Rider users who added .../releases/latest/download/updatePlugins.xml as a plugin repository get it as an update.
-# Usage: ./release.ps1 [-RiderHome <path>] [-Draft]
+# Usage: ./release.ps1 [-RiderHome <path>] [-Draft] [-SkipLibrary]
 param(
     [string]$RiderHome = "$env:LOCALAPPDATA\Programs\Rider",
-    [switch]$Draft
+    [switch]$Draft,
+    [switch]$SkipLibrary
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -50,9 +51,9 @@ SHA-256 ``FguiPreview-$version.zip``: ``$sha``
     gh @ghArgs
     if ($LASTEXITCODE) { throw 'gh release create failed' }
     git fetch --tags --quiet
-    if (-not $Draft) {
-        # Byte Rider Plugin Library lists this plugin too; without this it catches up in its daily run.
-        gh workflow run update.yml --repo sertacdincel-byte/byte-rider-plugin-library
-        if ($LASTEXITCODE) { Write-Warning 'Released, but the plugin library was not told; it updates by itself within a day.' }
+    if (-not $Draft -and -not $SkipLibrary) {
+        # Byte Rider Plugin Library lists this plugin too. It is updated from this computer, without GitHub Actions.
+        $library = Join-Path (Split-Path $root) 'RiderPluginLibrary\publish.ps1'
+        if (Test-Path $library) { & $library } else { Write-Warning "Released, but the plugin library was not updated: $library not found." }
     }
 } finally { Pop-Location }
