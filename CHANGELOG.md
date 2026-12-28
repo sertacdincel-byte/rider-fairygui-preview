@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 — 2026-12-28
+
+- The vendor is now shown as BYTE.
+
 ## 1.2.2 — 2026-12-28
 
 - Clearer description, with links to the documentation.

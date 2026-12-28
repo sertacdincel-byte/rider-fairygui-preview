@@ -1,8 +1,8 @@
 <idea-plugin url="https://github.com/sertacdincel-byte/rider-fairygui-preview">
   <id>com.bytelab.fguipreview</id>
   <name>FairyGUI Preview</name>
-  <version>1.2.2</version>
-  <vendor>Bytelab</vendor>
+  <version>1.2.3</version>
+  <vendor>BYTE</vendor>
   <description><![CDATA[
     <p>Live visual preview and visual diff of FairyGUI component XML files, next to the XML editor.</p>
     <ul>
@@ -17,6 +17,10 @@
     <p><a href="https://github.com/sertacdincel-byte/rider-fairygui-preview#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fairygui-preview/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fairygui-preview/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>1.2.3</b></p>
+    <ul>
+      <li>The vendor is now shown as BYTE.</li>
+    </ul>
     <p><b>1.2.2</b></p>
     <ul>
       <li>Clearer description, with links to the documentation.</li>
