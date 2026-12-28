@@ -1,4 +1,4 @@
-package com.bytelab.fguipreview;
+package com.byteplugins.fguipreview;
 
 import com.intellij.openapi.fileEditor.FileEditor;
 import com.intellij.openapi.fileEditor.FileEditorPolicy;
@@ -29,7 +29,7 @@ public final class FguiEditorProvider extends TextEditorWithPreviewProvider impl
 
     @Override
     public @NotNull String getEditorTypeId() {
-        return "bytelab-fairygui-xml-preview";
+        return "byte-fairygui-xml-preview";
     }
 
     @Override
@@ -56,7 +56,7 @@ public final class FguiEditorProvider extends TextEditorWithPreviewProvider impl
 
         @Override
         public @NotNull String getEditorTypeId() {
-            return "bytelab-fairygui-preview";
+            return "byte-fairygui-preview";
         }
 
         @Override

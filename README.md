@@ -64,6 +64,8 @@ Set it up once, and updates arrive through Rider by themselves.
 3. In the **Marketplace** tab, search for **FairyGUI Preview** and press **Install**.
 4. Restart Rider.
 
+**Have a version older than 1.3.0?** Rider does not update it by itself, because 1.3.0 has a new plugin id. Follow the steps above once; the new version takes the place of the old one.
+
 **Does it work?** Open a component `.xml` in a FairyGUI project and click **Split** in the editor's top-right corner. The drawn component should appear next to the XML.
 
 <details>
@@ -122,10 +124,10 @@ Read these before you trust the preview for layout decisions.
 | Red bar "XML error in …" | The XML does not parse, often in the middle of an edit. The last valid version stays visible until it does. |
 | Red bar "Missing resources (…)" | Something the XML uses is not in `package.xml` or not on disk. It is drawn as a pink dashed box. |
 | A change to another file does not show up | Save that file, or press **Reload** in the preview toolbar. |
-| No **FairyGUI preview** in the diff window | It is only offered for components inside a FairyGUI project. If it is still missing, add `#com.bytelab.fguipreview` under **Help → Diagnostic Tools → Debug Log Settings…** and search `idea.log` for "FairyGUI preview not offered". |
+| No **FairyGUI preview** in the diff window | It is only offered for components inside a FairyGUI project. If it is still missing, add `#com.byteplugins.fguipreview` under **Help → Diagnostic Tools → Debug Log Settings…** and search `idea.log` for "FairyGUI preview not offered". |
 | *FairyGUI Preview* is not in the Marketplace tab | Check the address under **Manage Plugin Repositories…**, and that your computer can reach github.com. |
 
-Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `com.bytelab.fguipreview` and [open an issue](https://github.com/sertacdincel-byte/rider-fairygui-preview/issues).
+Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `fguipreview` and [open an issue](https://github.com/sertacdincel-byte/rider-fairygui-preview/issues).
 
 ## Development
 

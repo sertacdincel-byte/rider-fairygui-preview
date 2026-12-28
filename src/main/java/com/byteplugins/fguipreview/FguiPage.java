@@ -1,4 +1,4 @@
-package com.bytelab.fguipreview;
+package com.byteplugins.fguipreview;
 
 import com.intellij.openapi.Disposable;
 import com.intellij.openapi.application.ApplicationManager;

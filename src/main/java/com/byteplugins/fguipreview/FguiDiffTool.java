@@ -1,4 +1,4 @@
-package com.bytelab.fguipreview;
+package com.byteplugins.fguipreview;
 
 import com.intellij.codeInsight.daemon.SyntheticPsiFileSupport;
 import com.intellij.diff.DiffContext;

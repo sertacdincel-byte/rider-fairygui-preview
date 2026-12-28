@@ -27,11 +27,11 @@ Output: `build/distributions/FguiPreview-<version>.zip`, plus `updatePlugins.xml
 
 | Path | Contents |
 |---|---|
-| `src/main/java/com/bytelab/fguipreview/FguiEditorProvider.java` | Split editor (text editor + preview) for component XML files |
-| `src/main/java/com/bytelab/fguipreview/FguiPreviewEditor.java` | Preview half of the split editor: live source, caret ↔ element sync |
-| `src/main/java/com/bytelab/fguipreview/FguiDiffTool.java` | "FairyGUI preview" viewer in the diff window |
-| `src/main/java/com/bytelab/fguipreview/FguiPage.java` | JCEF page shared by both: lazy browser, page bridge, file reads, change tracking |
-| `src/main/java/com/bytelab/fguipreview/FguiProject.java` | Finds the FairyGUI project and decides which files are components |
+| `src/main/java/com/byteplugins/fguipreview/FguiEditorProvider.java` | Split editor (text editor + preview) for component XML files |
+| `src/main/java/com/byteplugins/fguipreview/FguiPreviewEditor.java` | Preview half of the split editor: live source, caret ↔ element sync |
+| `src/main/java/com/byteplugins/fguipreview/FguiDiffTool.java` | "FairyGUI preview" viewer in the diff window |
+| `src/main/java/com/byteplugins/fguipreview/FguiPage.java` | JCEF page shared by both: lazy browser, page bridge, file reads, change tracking |
+| `src/main/java/com/byteplugins/fguipreview/FguiProject.java` | Finds the FairyGUI project and decides which files are components |
 | `src/main/resources/fguipreview/preview.html` | Generated single-file page. Do not edit; run the web build |
 | `web/src/` | Page source: `preview.js` (renderer) and the `preview.html` template, bundled by `web/build.mjs` |
 | `web/test/serve.mjs` | Serves the page against a FairyGUI project without the IDE |

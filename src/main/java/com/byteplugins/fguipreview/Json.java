@@ -1,4 +1,4 @@
-package com.bytelab.fguipreview;
+package com.byteplugins.fguipreview;
 
 import java.util.HashMap;
 import java.util.Map;

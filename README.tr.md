@@ -64,6 +64,8 @@ Bir kez kur, güncellemeler Rider üzerinden kendiliğinden gelsin.
 3. **Marketplace** sekmesinde **FairyGUI Preview** ara ve **Install**'a bas.
 4. Rider'ı yeniden başlat.
 
+**1.3.0'dan eski bir sürüm mü kurulu?** 1.3.0 yeni bir eklenti kimliği taşıdığı için Rider onu kendiliğinden güncellemez. Yukarıdaki adımları bir kez uygula, yeni sürüm eskisinin yerine geçer.
+
 **Çalışıyor mu?** FairyGUI projesindeki bir component `.xml` dosyasını aç ve editörün sağ üst köşesinde **Split**'e tıkla. Component'in çizimi XML'in yanında görünmeli.
 
 <details>
@@ -122,10 +124,10 @@ Yerleşim kararlarında önizlemeye güvenmeden önce bunları oku.
 | Kırmızı şerit "XML error in …" | XML okunamıyor, çoğu zaman düzenlemenin ortasında. Okunabilir olana kadar son geçerli hali görünür. |
 | Kırmızı şerit "Missing resources (…)" | XML'in kullandığı bir şey `package.xml`'de ya da diskte yok. Pembe kesikli kutu olarak çizilir. |
 | Başka bir dosyadaki değişiklik görünmüyor | O dosyayı kaydet ya da önizleme araç çubuğunda **Reload**'a bas. |
-| Diff penceresinde **FairyGUI preview** yok | Yalnızca FairyGUI projesindeki component'ler için sunulur. Yine de yoksa **Help → Diagnostic Tools → Debug Log Settings…** içine `#com.bytelab.fguipreview` ekle ve `idea.log`'da "FairyGUI preview not offered" ara. |
+| Diff penceresinde **FairyGUI preview** yok | Yalnızca FairyGUI projesindeki component'ler için sunulur. Yine de yoksa **Help → Diagnostic Tools → Debug Log Settings…** içine `#com.byteplugins.fguipreview` ekle ve `idea.log`'da "FairyGUI preview not offered" ara. |
 | *FairyGUI Preview* Marketplace sekmesinde çıkmıyor | **Manage Plugin Repositories…** altındaki adresi ve bilgisayarının github.com'a erişebildiğini kontrol et. |
 
-Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `com.bytelab.fguipreview` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-fairygui-preview/issues).
+Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `fguipreview` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-fairygui-preview/issues).
 
 ## Geliştirme
 
