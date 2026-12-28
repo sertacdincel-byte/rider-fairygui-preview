@@ -50,4 +50,9 @@ SHA-256 ``FguiPreview-$version.zip``: ``$sha``
     gh @ghArgs
     if ($LASTEXITCODE) { throw 'gh release create failed' }
     git fetch --tags --quiet
+    if (-not $Draft) {
+        # Byte Rider Plugin Library lists this plugin too; without this it catches up in its daily run.
+        gh workflow run update.yml --repo sertacdincel-byte/byte-rider-plugin-library
+        if ($LASTEXITCODE) { Write-Warning 'Released, but the plugin library was not told; it updates by itself within a day.' }
+    }
 } finally { Pop-Location }
